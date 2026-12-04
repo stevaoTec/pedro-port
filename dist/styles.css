@@ -332,3 +332,21 @@ body{width:100%;overflow-x:hidden}
  .manifesto-image{width:76%;opacity:.45!important}
 }
 @media(prefers-reduced-motion:reduce){.film-wave i{animation:none}}
+
+
+/* Carousel slides stay painted independently of vertical section reveals. */
+#project-grid{position:relative}
+#project-grid .project-card{opacity:1;transform:none;clip-path:none;visibility:visible}
+#work-carousel{scroll-behavior:auto}
+#carousel-rotation{font-size:9px;color:#aaa}
+/* A short cinematic aperture. CSS finishes even if JavaScript or media fails. */
+.cinema-entry{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;background:#080808;animation:entry-aperture 1.35s cubic-bezier(.76,0,.24,1) both}
+.entry-signature{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:entry-signature .75s ease both}
+.entry-signature>span{font:italic 400 56px/1 Georgia,serif;letter-spacing:-.09em;color:#e7e7e7}
+.entry-dot{color:#777}
+.entry-signature small{font:400 10px/1.5 Arial,sans-serif;letter-spacing:.28em;color:#888}
+.entry-line{position:absolute;left:20%;right:20%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#aaa,transparent);transform:scaleX(0);animation:entry-line .8s .25s ease both}
+@keyframes entry-signature{0%{opacity:0;transform:translateY(8px)}30%,65%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes entry-line{0%{transform:scaleX(0);opacity:0}35%{opacity:.6}80%{transform:scaleX(1);opacity:.6}100%{transform:scaleX(1);opacity:0}}
+@keyframes entry-aperture{0%,48%{clip-path:polygon(0 0,100% 0,100% 50%,0 50%,0 50%,100% 50%,100% 100%,0 100%);visibility:visible}99%{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%);visibility:visible}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.cinema-entry{display:none;animation:none}.entry-signature,.entry-line{animation:none}}
