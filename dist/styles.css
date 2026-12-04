@@ -263,3 +263,5 @@ body{width:100%;overflow-x:hidden}
 
 /* Keep the full first film and its caption comfortably in view */
 @media(min-width:581px){.work{padding-top:40px}.section-heading{margin-bottom:20px}.section-heading h2{font-size:clamp(52px,6vw,82px)}.carousel-toolbar{padding-top:10px;margin-bottom:8px}.project-visual,.project-featured .project-visual{aspect-ratio:2.12/1}}
+
+@media(min-width:581px){.work{padding-top:32px}.project-visual,.project-featured .project-visual{aspect-ratio:2.2/1}}
