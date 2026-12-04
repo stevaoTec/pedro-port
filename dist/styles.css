@@ -135,3 +135,33 @@ html{scroll-padding-top:90px}body{background:#070707;color:var(--white);backgrou
  .contact-bottom{font-size:7px;letter-spacing:.09em}.site-footer{gap:20px;flex-wrap:wrap;padding:24px 20px}.footer-socials{gap:16px}.copyright{width:100%;text-align:right;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.hero-image-wrap,.hero-copy,.hero h1 span,.hero h1 em{animation:none!important}.reveal,.reveal.is-visible,.project-card,.gear-card{transition:none!important;transform:none!important;clip-path:none!important}}
+
+/* Monochrome finishing pass: dark editorial manifesto, no page-wide light panels */
+html{overflow-x:hidden}
+body{width:100%;overflow-x:hidden}
+.ticker{max-width:100%;margin-inline:0}
+.manifesto{position:relative;min-height:560px;height:auto;padding:100px clamp(24px,9vw,144px);overflow:hidden;background:#080808;color:#f4f3ef}
+.manifesto-image{inset:0 0 0 38%;background-position:50% 36%!important;background-size:cover!important;opacity:.28!important;filter:grayscale(1) contrast(1.2)!important;z-index:0!important}
+.manifesto::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#080808 0%,#080808 28%,rgba(8,8,8,.94) 43%,rgba(8,8,8,.55) 72%,rgba(8,8,8,.28) 100%),linear-gradient(0deg,#080808 0%,transparent 45%,rgba(8,8,8,.25) 100%)}
+.manifesto-content{position:relative;z-index:2;max-width:850px}
+.manifesto-content .eyebrow{color:#c9c9c5}
+.manifesto-quote{color:#f4f3ef}
+.manifesto-quote em{color:#bdbdb8}
+.manifesto-signature{border-color:rgba(255,255,255,.32);color:#c8c8c2}
+.manifesto-cross,.manifesto-number{z-index:2;color:#f4f3ef}
+.contact{min-height:570px;padding:70px clamp(22px,8vw,124px) 35px;background:#0a0a0a;color:#f4f3ef;border-top:1px solid rgba(255,255,255,.32)}
+.contact::before{background:radial-gradient(ellipse at 82% 55%,rgba(255,255,255,.09),transparent 36%),repeating-linear-gradient(0deg,transparent 0 36px,rgba(255,255,255,.035) 37px,transparent 38px),linear-gradient(120deg,transparent 45%,rgba(255,255,255,.04) 45.2%,transparent 45.5%)}
+.contact-rings{opacity:.12}
+.contact-top .eyebrow,.contact-top>span,.contact h2,.contact-sub,.contact-bottom{color:#f4f3ef}
+.contact .status-dot{background:#f4f3ef;box-shadow:0 0 12px #ffffff55}
+.contact-button{border:1px solid #f4f3ef;background:#f4f3ef;color:#080808}
+.contact-button b{color:#080808}
+.contact-button:hover{background:transparent;color:#f4f3ef}
+.contact-button:hover b{color:#f4f3ef}
+.contact-bottom{border-color:rgba(255,255,255,.34)}
+@media(max-width:580px){
+ .manifesto{min-height:430px;padding:75px 24px}
+ .manifesto-image{inset:0 0 0 24%;opacity:.22!important;background-position:58% 35%!important}
+ .manifesto::before{background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.92) 28%,rgba(8,8,8,.66) 68%,rgba(8,8,8,.46) 100%),linear-gradient(0deg,#080808 0%,transparent 50%)}
+ .contact{min-height:510px}
+}
