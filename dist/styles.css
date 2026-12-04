@@ -339,14 +339,28 @@ body{width:100%;overflow-x:hidden}
 #project-grid .project-card{opacity:1;transform:none;clip-path:none;visibility:visible}
 #work-carousel{scroll-behavior:auto}
 #carousel-rotation{font-size:9px;color:#aaa}
-/* A short cinematic aperture. CSS finishes even if JavaScript or media fails. */
-.cinema-entry{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;background:#080808;animation:entry-aperture 1.35s cubic-bezier(.76,0,.24,1) both}
-.entry-signature{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:entry-signature .75s ease both}
-.entry-signature>span{font:italic 400 56px/1 Georgia,serif;letter-spacing:-.09em;color:#e7e7e7}
+
+/* Equal, non-shrinking groups make -50% exactly one complete repeat. */
+.ticker{background:#101010;border-color:#ffffff24;padding-block:20px}
+.ticker-track{display:flex;width:max-content;min-width:0;gap:0;animation:ticker-loop 32s linear infinite;will-change:transform}
+.ticker-group{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;min-width:100vw;gap:clamp(24px,3vw,52px);padding-right:clamp(24px,3vw,52px)}
+.ticker .ticker-word{flex:0 0 auto;white-space:nowrap;font-size:14px;line-height:1;letter-spacing:.2em;color:#d0d0d0}
+.ticker-separator{position:relative;display:block;flex:0 0 10px;width:10px;height:10px;opacity:.55;transform:rotate(45deg)}
+.ticker-separator::before,.ticker-separator::after{content:"";position:absolute;background:#b8b8b8}
+.ticker-separator::before{width:10px;height:1px;left:0;top:4.5px}
+.ticker-separator::after{width:1px;height:10px;left:4.5px;top:0}
+@keyframes ticker-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+/* Focus marks, a quiet signature and a split shutter, finished entirely in CSS. */
+.cinema-entry{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;background:#080808;animation:entry-aperture 1.65s cubic-bezier(.76,0,.24,1) both}
+.entry-signature{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:entry-signature 1s ease both}
+.entry-signature>span:not(.entry-caption){font:italic 400 clamp(56px,8vw,76px)/1 Georgia,serif;letter-spacing:-.09em;color:#e7e7e7}
 .entry-dot{color:#777}
-.entry-signature small{font:400 10px/1.5 Arial,sans-serif;letter-spacing:.28em;color:#888}
-.entry-line{position:absolute;left:20%;right:20%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#aaa,transparent);transform:scaleX(0);animation:entry-line .8s .25s ease both}
-@keyframes entry-signature{0%{opacity:0;transform:translateY(8px)}30%,65%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-6px)}}
-@keyframes entry-line{0%{transform:scaleX(0);opacity:0}35%{opacity:.6}80%{transform:scaleX(1);opacity:.6}100%{transform:scaleX(1);opacity:0}}
-@keyframes entry-aperture{0%,48%{clip-path:polygon(0 0,100% 0,100% 50%,0 50%,0 50%,100% 50%,100% 100%,0 100%);visibility:visible}99%{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%);visibility:visible}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%);visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.cinema-entry{display:none;animation:none}.entry-signature,.entry-line{animation:none}}
+.entry-signature small{font:400 12px/1.5 Arial,sans-serif;letter-spacing:.3em;color:#bcbcbc}
+.entry-signature .entry-caption{font:400 9px/1.5 Arial,sans-serif;letter-spacing:.24em;color:#777}
+.entry-focus{position:absolute;width:240px;height:210px;background:linear-gradient(#666,#666) left top/16px 1px,linear-gradient(#666,#666) left top/1px 16px,linear-gradient(#666,#666) right top/16px 1px,linear-gradient(#666,#666) right top/1px 16px,linear-gradient(#666,#666) left bottom/16px 1px,linear-gradient(#666,#666) left bottom/1px 16px,linear-gradient(#666,#666) right bottom/16px 1px,linear-gradient(#666,#666) right bottom/1px 16px;background-repeat:no-repeat;animation:entry-focus 1s cubic-bezier(.2,.8,.2,1) both}
+.entry-line{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#aaa,transparent);transform:scaleX(0);animation:entry-line 1s .5s ease both}
+@keyframes entry-focus{0%{opacity:0;transform:scale(1.14)}35%,65%{opacity:.65;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+@keyframes entry-signature{0%{opacity:0;transform:translateY(6px)}25%,70%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
+@keyframes entry-line{0%{transform:scaleX(0);opacity:0}40%{opacity:.65}85%{transform:scaleX(1);opacity:.5}100%{transform:scaleX(1);opacity:0}}
+@keyframes entry-aperture{0%,50%{clip-path:polygon(0 0,100% 0,100% 50%,0 50%,0 50%,100% 50%,100% 100%,0 100%);visibility:visible}99%{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%);visibility:visible}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.cinema-entry{display:none;animation:none}.entry-signature,.entry-line,.entry-focus{animation:none}}
