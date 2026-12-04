@@ -176,7 +176,7 @@ body{width:100%;overflow-x:hidden}
 .stills-heading h2{font-size:clamp(48px,7vw,94px);line-height:.9;letter-spacing:-.075em;margin:16px 0 0}
 .stills-heading h2 em{font:italic 400 1em Georgia,'Times New Roman',serif;color:#bdbdb8}
 .stills-intro{max-width:330px;margin:0 0 6px;color:#c5c5c0;font-size:14px;line-height:1.8}
-.stills-mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(13,42px);gap:12px}
+.stills-mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(13,42px);grid-auto-rows:42px;gap:12px}
 .still-card{position:relative;overflow:hidden;margin:0;min-width:0;background:#111;border:1px solid rgba(255,255,255,.3);isolation:isolate}
 .still-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.04) 25%,rgba(0,0,0,.1) 48%,rgba(0,0,0,.78) 100%);pointer-events:none}
 .still-card::after{content:"";position:absolute;inset:10px;z-index:2;border:1px solid rgba(255,255,255,.2);pointer-events:none;transition:inset .45s,border-color .45s}
@@ -206,7 +206,7 @@ body{width:100%;overflow-x:hidden}
 #project-grid .project-card.has-thumbnail .project-kind{color:#d2d2ce}
 @media(max-width:900px){
  .stills{padding-top:88px;padding-bottom:78px}
- .stills-mosaic{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(16,38px);gap:10px}
+ .stills-mosaic{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(17,38px);grid-auto-rows:38px;gap:10px}
  .still-01{grid-column:1/span 3;grid-row:1/span 5}.still-02{grid-column:4/span 3;grid-row:1/span 5}.still-03{grid-column:1/span 2;grid-row:6/span 3}.still-04{grid-column:3/span 2;grid-row:6/span 3}.still-05{grid-column:5/span 2;grid-row:6/span 3}
  .still-06{grid-column:1/span 3;grid-row:9/span 4}.still-07{grid-column:4/span 3;grid-row:9/span 4}.still-08{grid-column:1/span 3;grid-row:13/span 4}.still-09{grid-column:4/span 3;grid-row:13/span 4}
 }
@@ -215,7 +215,7 @@ body{width:100%;overflow-x:hidden}
  .stills-heading{display:block;margin-bottom:28px}
  .stills-heading h2{font-size:clamp(49px,13vw,75px)}
  .stills-intro{font-size:12px;max-width:290px;margin-top:19px}
- .stills-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(19,32px);gap:9px}
+ .stills-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(22,32px);grid-auto-rows:32px;gap:9px}
  .still-01{grid-column:1;grid-row:1/span 5}.still-02{grid-column:2;grid-row:1/span 4}.still-03{grid-column:2;grid-row:5/span 4}
  .still-04{grid-column:1;grid-row:6/span 4}.still-05{grid-column:1;grid-row:10/span 5}.still-06{grid-column:2;grid-row:9/span 5}
  .still-07{grid-column:1;grid-row:15/span 4}.still-08{grid-column:2;grid-row:14/span 4}.still-09{grid-column:1/span 2;grid-row:19/span 4}
